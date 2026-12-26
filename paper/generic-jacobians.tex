@@ -1,0 +1,725 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal]{hyperref}
+\hypersetup{pdftitle={Tate-Shafarevich classes on Jacobians with full symplectic monodromy},pdfauthor={Iulian Robert Andrei}}
+\definecolor{ink}{HTML}{123547}
+\definecolor{accent}{HTML}{096960}
+\definecolor{teal}{HTML}{096960}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Tate--Shafarevich classes on Jacobians}}
+\fancyhead[R]{\small\color{ink}Iulian Robert Andrei}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Ga}{G_{\Q}}
+\newcommand{\ol}{\overline}
+\newcommand{\B}{\mathcal B}
+\newcommand{\sep}{\enspace$\cdot$\enspace}
+\newcommand{\Sref}[1]{\S\ref{#1}}
+\newcommand{\ct}{\mathrm{CT}}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\Br}{Br}
+\DeclareMathOperator{\Sha}{Sha}
+\DeclareMathOperator{\inv}{inv}
+\DeclareMathOperator{\Cor}{Cor}
+\DeclareMathOperator{\Sp}{Sp}
+\DeclareMathOperator{\GSp}{GSp}
+\DeclareMathOperator{\MT}{MT}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\divi}{div}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\im}{im}
+\setlength{\parskip}{3pt plus 0.9pt minus 0.8pt}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{1.6em}
+\renewcommand{\arraystretch}{1.12}
+\allowdisplaybreaks
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\textbf{ARITHMETIC GEOMETRY}\hfill Research draft, 26 December 2026}\par
+\vspace{2pt}\hrule height .6pt
+\vspace{12pt}
+{\raggedright\LARGE\bfseries\color{ink}Tate--Shafarevich classes on Jacobians\\with full symplectic monodromy\par}
+\vspace{10pt}
+\noindent{\large Iulian Robert Andrei}\par
+\noindent{\small Independent researcher, Bucharest, Romania\\
+\href{mailto:andreiiulianrobert@gmail.com}{andreiiulianrobert@gmail.com}\sep
+\href{https://github.com/IulianRobert94}{github.com/IulianRobert94}}\par
+\vspace{12pt}
+
+\noindent\textbf{Abstract.}
+For each $n\ge3$ we construct everywhere locally soluble smooth plane curves of degree $n$ over $\Q$ with period and index $n$. Their Jacobians $J$ have a direct summand $(\Z/n)^2$ in $\Sha(J/\Q)$. We can require the Mumford--Tate group to be $\GSp_{2g}$, the action on $J[2]$ to be absolutely irreducible and the Galois image on $T_p J$ to be $\GSp_{2g}(\Z_p)$ at every odd prime in any prescribed finite set. In even degree the joint adelic image is full for a density-one set in a fixed arithmetic progression. In all degrees the same statement holds on the product of odd Tate modules. This answers the existence question of Flynn and Shnidman following their Theorem~1.5. We construct a cyclic algebra on a diagonal surface, prescribe its local evaluation on closed points of a plane section, and vary the section in a Lefschetz pencil. The argument does not assume finiteness of any Tate--Shafarevich group.
+
+\section{The question and the result}\label{intro}
+
+Write $\Ga=\Gal(\ol\Q/\Q)$. For an abelian variety $A$ over $\Q$ let
+\[
+  \Sha(A/\Q)=\ker\left(H^1(\Q,A)\longrightarrow \prod_v H^1(\Q_v,A)\right).
+\]
+Flynn and Shnidman \cite[p.~483, after Theorem~1.5]{FS} ask whether elements of order $p$ occur in this group for abelian varieties with Mumford--Tate group $\GSp_{2g}$ and irreducible $\Ga$-module $A[p]$. Their theorem gives arbitrarily large $p$-torsion for absolutely simple abelian varieties with special endomorphisms. Here we address the existence question with their two genericity conditions.
+
+\begin{theorem}\label{main}
+Let $n\ge3$ and let $\mathcal P$ be a finite set of odd primes. Put $g=(n-1)(n-2)/2$. There exist a prime $\ell$, nonzero integers $s,t$ and an arithmetic progression $\mathcal M\subset\Z$ of positive modulus with the following properties. For every $m\in\mathcal M$ the plane section
+\begin{equation}\label{eqcurve}
+ C_m:\quad X^n-Y^n-Z^n+\ell W^n=0,\qquad
+             m(Z-sX-tY)=\ell W
+\end{equation}
+is smooth, has points over all completions of $\Q$, and has period and index both equal to $n$. Its Jacobian $J_m$ satisfies
+\begin{enumerate}
+\item $\Sha(J_m/\Q)$ contains a direct summand isomorphic to $(\Z/n)^2$ with perfect restricted Cassels--Tate pairing, alternating exactly when $n$ is odd,
+\item $J_m[2]$ is absolutely irreducible as a $\Ga$-module,
+\item $\im(\Ga\to\GSp(T_p J_m))=\GSp_{2g}(\Z_p)$ for every $p\in\mathcal P$,
+\item $\MT(J_m)=\GSp_{2g}$.
+\end{enumerate}
+There are infinitely many geometric isomorphism classes of curves in the progression.
+\end{theorem}
+
+\begin{corollary}\label{FSanswer}
+For every prime $p$ there are Jacobians over $\Q$ satisfying the genericity conditions of Flynn and Shnidman and having elements of order $p$ in their Tate--Shafarevich groups.
+\end{corollary}
+\begin{proof}
+For odd $p$ take $n=p$ and $\mathcal P=\{p\}$. For $p=2$ take $n=4$ and use the order-two subgroup of the resulting summand.
+\end{proof}
+
+The index of a curve is the gcd of degrees of its closed points. The period is the order of its degree-one Picard torsor. The first element of our summand is the class of this torsor. The second comes from a difference of two points in a radical extension. These elements have Cassels--Tate pairing of order $n$.
+
+The proof has two parts. We first impose an arithmetic condition at one prime $\ell$. It forces every closed point of the section to have degree divisible by $n$. The key is to control the evaluation on points over \emph{all} finite extensions of $\Q_\ell$. An evaluation bound on $\Q_\ell$-points alone would only exclude rational points. We then vary a hyperplane through a fixed axis. The arithmetic condition persists on an open $\ell$-adic set, while the pencil has large geometric monodromy. A finite specialization argument preserves the full images at the specified primes.
+
+A separate strengthening, Theorem~\ref{joint}, gives the full image on $T_2J_m$ for every $m$ in the progression when $n$ is even. For all $n$ it computes the index of the joint image on all Tate modules for a density-one subset. The proof uses the universal monodromy theorem of Beauville and the specialization theorem of Landesman, Swaminathan, Tao and Xu.
+
+The construction concerns Jacobians of dimension quadratic in $n$. It gives no claim about arbitrary prime orders on elliptic curves or about unbounded $p$-rank for fixed $p$ in this family. For comparison, earlier work on failures of the Hasse principle for plane curves includes Hirakawa and Shimizu \cite{HS} and Hirakawa \cite{Hir}. We use an explicit symbol and an unramified cover of a Fermat curve.
+
+\section{A class on the surface}\label{symbol}
+
+Let $n\ge3$, let $\ell$ be prime with
+\begin{equation}\label{ellchoice}
+       \ell\equiv1\pmod{n^2\prod_{q\mid n,\ q\ {\rm prime}}q},
+\end{equation}
+and let $S$ be the smooth diagonal surface in \eqref{eqcurve}. Choose a primitive $n$th root $\zeta$, put $F=\Q(\zeta)$ and use the class
+\begin{equation}\label{symbolformula}
+  \B=\Cor_{F/\Q}\left(\ell,\frac{X-\zeta Y}{X-Y}\right)_{n,\zeta}.
+\end{equation}
+We use the Kummer cup product with $\zeta^a\otimes\zeta^b\mapsto\zeta^{ab}$. This fixes the effect of replacing the root of unity by its conjugates. Either sign convention for the local invariant gives the same order calculations.
+
+\begin{lemma}\label{away}
+The symbol \eqref{symbolformula} belongs to $\Br_1(S)[n]$. At every place $q\ne\ell$ it evaluates to zero on points over every finite extension of $\Q_q$.
+\end{lemma}
+\begin{proof}
+Over $F$ the only possible horizontal residues occur on the two plane sections cutting out the numerator and denominator. On each component one has $Z^n=\ell W^n$, so $\ell$ is an $n$th power at the generic point. The residue criterion and purity \cite[Theorem~3.7.2 and Corollary~3.7.3, p.~94 of the linked text]{CTS} give extension of the symbol to $S_F$. It vanishes after adjoining $\ell^{1/n}$, so corestriction gives an algebraic class.
+
+At $q\nmid n\ell$ the equation has a smooth proper model. Over each completion of $F$ above $q$, the symbol is unramified also on the vertical divisor because both arguments are units at its generic point. Purity applies on this regular model, since $n$ is invertible there. Evaluation on an integral point lands in the Brauer group of a local ring of integers with finite residue field, which is zero. Properness and base change give the assertion over every finite local extension, including after corestriction. At $q\mid n$, condition \eqref{ellchoice} gives $v_q(\ell-1)>2v_q(n)$, so $\ell$ is an $n$th power in $\Q_q$ by Hensel's lemma. It is an $n$th power over $\mathbb R$ as well.
+\end{proof}
+
+Fix an embedding $F\hookrightarrow\Q_\ell$ and denote the reduced root also by $\zeta$. Let
+\[
+ D:\ X^n-Y^n-Z^n=0\quad\text{over }\F_\ell,
+ \qquad D^\circ=D\setminus\{XYZ=0\}.
+\]
+The deleted geometric points, called cusps, are smooth points. Put $x=X/Y$ and $z=Z/Y$. Define
+\begin{equation}\label{f}
+ f(x)=\prod_{a\in(\Z/n)^\times}
+          \left(\frac{x-\zeta^a}{x-1}\right)^{[a^{-1}]},
+\end{equation}
+where the bracket gives an integer representative modulo $n$. The function is a unit on $D^\circ$. Since $\ell$ splits completely in $F$, local corestriction at $\ell$ adds the conjugate symbols. Changing $\zeta$ to $\zeta^a$ multiplies the Kummer pairing by $a^{-1}$. Thus at points reducing to $D^\circ$ the second argument of the resulting single symbol is a unit reducing to $f(x)$. We use the residue character
+\[
+ \chi_d(y)\in\Z/n,\qquad
+    y^{(\ell^d-1)/n}=\zeta^{\chi_d(y)}
+       \quad(y\in\F_{\ell^d}^{\times}).
+\]
+It satisfies $\chi_d=\chi_1\circ N_{\F_{\ell^d}/\F_\ell}$. If $d\mid d'$ then $\chi_{d'}(y)=(d'/d)\chi_d(y)$ on the smaller field.
+
+\begin{lemma}\label{Kummer}
+The normalization of $D$ in $R^n=f(x)$ is a geometrically connected cyclic \'etale cover of degree $n$.
+\end{lemma}
+\begin{proof}
+Work over $\ol{\F}_\ell$. The extension $z^n=x^n-1$ of the rational function field is cyclic of degree $n$, since $x^n-1$ has simple roots. If $h^n$ lies in the rational function field, the automorphism $z\mapsto\zeta z$ acts on $h$ by multiplication by an $n$th root of unity. Thus $h$ is a rational function of $x$ times $z^i$ for some $i$. In particular the valuations of $h^n$ on the $x$-line at all $n$th roots of unity are congruent modulo $n$. The valuations of $f$ at $x=\zeta$ and $x=1$ are respectively $1$ and $0$ modulo $n$, the latter by pairing the units $a,-a$. Hence $f$ has order $n$ modulo $n$th powers on $D$. Each factor in \eqref{f} has divisor divisible by $n$ on $D$, since its numerator and denominator are tangent lines cutting out $n$ times a cusp. The assertion follows by tame Kummer theory.
+\end{proof}
+
+\section{A prescribed line over a finite field}\label{line}
+
+We choose the first slope $s$ over the integers and then reduce at large primes. The following elementary calculation also controls the later pencil on the surface.
+
+\begin{lemma}\label{covermono}
+Choose a sufficiently large positive integer $s$ depending on $n$. Over characteristic zero, and over every sufficiently large prime field, the map
+\[
+              D\longrightarrow\PP^1,\qquad t=z-sx
+\]
+is a degree-$n$ cover with $n(n-1)$ distinct, simple branch values. Its geometric monodromy is $S_n$.
+\end{lemma}
+\begin{proof}
+First work over $\C$ on the curve with the same equation. The $n$ points above $Y=0$ are simple poles because $s^n\ne1$. At a critical point $xz\ne0$, and differentiating $x^n-z^n=1$ gives
+\[
+   \alpha=x/z,\qquad \alpha^{n-1}=s,\qquad
+   z^n=1/(\alpha^n-1),\qquad
+   t^n=(-1)^n(s\alpha-1)^{n-1}.
+\]
+For each $\alpha$ the $n$ choices of $z$ give distinct values of $t$. If
+$s\alpha-1=\xi(s\alpha'-1)$ and $\alpha'=\eta\alpha$ with
+$\xi^{n-1}=\eta^{n-1}=1$, then
+\[
+        s\alpha(1-\xi\eta)=1-\xi .
+\]
+When $\xi\eta\ne1$, the absolute value of the left side exceeds two for $s$ sufficiently large. Otherwise $\xi=\eta=1$. The critical values are therefore distinct. Riemann--Hurwitz gives total ramification $n(n-1)$, proving simplicity.
+
+These calculations persist outside finitely many residue characteristics, by excluding primes dividing the denominators and nonzero differences in this finite collection of algebraic numbers. We may assume the characteristic is zero or greater than $n$. The geometric Galois closure is then tame. Its inertia groups and their conjugates generate the group since the projective line has no nontrivial connected geometric \'etale cover. Each inertia generator is a transposition. A transitive group generated by transpositions is symmetric, as is seen by taking the connected components of their edge graph.
+\end{proof}
+
+\begin{proposition}\label{frobenius}
+Fix $s$ as in Lemma~\ref{covermono}. For all sufficiently large primes $\ell$ satisfying \eqref{ellchoice} there exists $t_0\in\F_\ell^\times$ such that
+\begin{equation}\label{residual}
+   F_0(x)=x^n-1-(sx+t_0)^n
+\end{equation}
+is separable and has one rational root $x_0$ and one irreducible factor of degree $n-1$. None of its roots lies over a cusp. Moreover $\chi_1(f(x_0))$ generates $\Z/n$.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{covermono} the Galois closure over $\F_\ell(t)$ has arithmetic and geometric group $S_n$, since the arithmetic group already embeds into $S_n$. Over $\F_\ell(D)$ this gives a geometrically connected Galois cover with group $S_{n-1}$, the stabilizer of the chosen sheet. This cover and the one in Lemma~\ref{Kummer} are linearly disjoint even over $\ol{\F}_\ell(D)$. Indeed at a simple branch value take a sheet unramified in $D\to\PP^1$, possible since $n\ge3$. The Galois closure over $D$ has inertia generated by a transposition there. Such a transposition normally generates $S_{n-1}$, so this cover has no nontrivial geometric Galois subcover unramified everywhere. The other cover is cyclic and \'etale.
+
+The compositum is therefore geometrically connected and Galois over $D$, with group $G=S_{n-1}\times\Z/n$. We need a rational point of $D$ whose Frobenius is conjugate to a pair consisting of an $(n-1)$-cycle and a generator. For clarity we give the uniform existence argument. Write $V$ for the smooth compactification of the cover. Its degree $N=n(n-1)!$ and the number of possible branch points, at most $n^2(n-1)$, are bounded in terms of $n$. Tame Riemann--Hurwitz bounds its genus by a constant depending only on $n$. For the desired element $h\in G$, twist $V$ by the descent datum with Frobenius $h^{-1}\circ\mathrm{Frob}_\ell$, where $\mathrm{Frob}_\ell$ acts by raising coordinates to the $\ell$th power. This datum is effective by descent over the finite extension of degree the order of $h$. The deck transformations are defined over $\F_\ell$. The twist has the same genus and is geometrically connected. The Hasse--Weil bound supplies an $\F_\ell$-point for all sufficiently large $\ell$, even after removing the fibers over $0,\infty$, the branch values and the images of every cusp in the $t$-line. The number of removed points is bounded in terms of $n$.
+
+The image $P_0\in D(\F_\ell)$ has the desired Frobenius on the two covers. Its $t$-coordinate gives $t_0$. On the other sheets the permutation is an $(n-1)$-cycle. On the cyclic cover its multiplier is $f(x_0)^{(\ell-1)/n}$, giving the asserted generator.
+\end{proof}
+
+\begin{lemma}\label{orbit}
+Suppose $F_0$ is separable, its roots avoid the cusps, and there is at most one orbit of roots of degree greater than one. If every rational root has the same value $\chi_1(f(x))=c$, then for each $d\ge1$ and each root $x$ in $\F_{\ell^d}$ one has
+\[
+                    \chi_d(f(x))=dc\quad\text{in }\Z/n .
+\]
+\end{lemma}
+\begin{proof}
+For each unit $a$ modulo $n$ the product over all roots of $(x-\zeta^a)/(x-1)$ is
+\[
+            \frac{F_0(\zeta^a)}{F_0(1)}
+             =\left(\frac{s\zeta^a+t_0}{s+t_0}\right)^n .
+\]
+Thus the product of $f(x)$ over the full fiber has character zero. If there are $r$ rational roots and one orbit of degree $b=n-r$, the norm of the value on that orbit has character $-rc=bc$. Use norm compatibility of $\chi_b$ and then restriction to larger finite fields. The case of a split fiber is immediate.
+\end{proof}
+
+\section{Evaluation over every local extension}\label{local}
+
+Fix $\ell$ and $t_0$ from Proposition~\ref{frobenius}, and any integer $t\equiv t_0\bmod\ell$. For $m\in\Z$ with $\ell\nmid m$ let $u=\ell/m$. The plane equation becomes $Z=sX+tY+uW$.
+
+\begin{proposition}\label{eval}
+There is a generator $\nu\in\frac1n\Z/\Z$ such that for every finite extension $K/\Q_\ell$ and every point $P\in C_m(K)$,
+\[
+              \inv_K\B(P)=[K:\Q_\ell]\nu .
+\]
+The curve $C_m$ has a $\Q_\ell$-point. These conclusions hold also for $u=0$ in the equation $Z=sX+tY+uW$.
+\end{proposition}
+\begin{proof}
+The simple rational root lifts with $Y=1$ and $W=0$. Let $v$ be the normalized valuation of $K$, let $e=v(\ell)$, let $d$ be the residue degree and let $\pi$ be a uniformizer.
+
+First suppose $n\nmid e$. For a representative of $P$ put
+$r=\min\{v(X),v(Y),v(Z)\}$. The three coordinates cannot all vanish since the surface equation would then give $W=0$. If $W\ne0$, the equation gives
+\[
+        e+n v(W)\ge nr .
+\]
+Equality is impossible, so the inequality is strict. Also $v(uW)>r$ since $v(u)\ge e$. The same conclusions are immediate when $W=0$, with $v(0)=+\infty$. After dividing $X,Y,Z$ by $\pi^r$, their reductions give a point of $D$ on $Z=sX+t_0Y$. There is no point at $Y=0$ since $s^n\ne1\bmod\ell$. All three reductions are nonzero and the value of the unit in \eqref{f} has residue character $dc$ by Lemma~\ref{orbit}, with $c=\chi_1(f(x_0))$ a unit modulo $n$. The tame invariant of a symbol with first argument of valuation $e$ and second argument a unit is, up to a fixed sign, $e$ times the residue character divided by $n$. Hence the invariant is $ed\nu$ with $\nu=\pm c/n$.
+
+If $n\mid e$, replace $W$ by $W'=\pi^{e/n}W$. The new equation has last coefficient $a=\ell/\pi^e$, a unit. The local symbols are unchanged on replacing the first argument $\ell$ by $a$. The surface has good reduction and the argument of Lemma~\ref{away} gives zero evaluation for every point, including points where a numerator or denominator vanishes after reduction. This is $ed\nu$ since $n\mid e$.
+\end{proof}
+
+\begin{corollary}\label{index}
+For every smooth $C_m$ as in Proposition~\ref{eval}, the index is $n$. If $C_m$ is everywhere locally soluble, its period is $n$ and the restriction of $\B$ has order $n$ modulo $\Br(\Q)$.
+\end{corollary}
+\begin{proof}
+A point over a number field $L'$ gives, by global reciprocity and Lemma~\ref{away},
+\[
+  0=\sum_{v\mid\ell}[L'_v:\Q_\ell]\nu=[L':\Q]\nu .
+\]
+Hence $n$ divides the degree of every closed point. A line cuts a rational divisor of degree $n$. This proves the index assertion.
+
+With local points everywhere, every rational divisor class is represented by a rational divisor. Indeed its descent obstruction lies in the kernel of $\Br(\Q)\to\Br(C_m)$ and vanishes in every $\Br(\Q_v)$ by evaluating at local points. Brauer reciprocity makes this kernel zero. Thus period equals index. Finally the sum of evaluations on any adelic point is $\nu$. Any multiple of $\B$ that becomes constant must therefore have multiplier divisible by $n$. The symbol is killed by $n$, proving the last assertion.
+\end{proof}
+
+\section{Two classes in the Tate--Shafarevich group}\label{sha}
+
+Let $C$ be a smooth section as above with local points everywhere and write $J=\Jac(C)$. Put $\alpha=[\Pic^1_C]\in\Sha(J/\Q)$. We now produce a second class killed by $n$. This order bound for the lift is useful because an arbitrary preimage of a Brauer class in $H^1(\Q,J)$ might have larger order.
+
+\begin{proposition}\label{pairing}
+There is an element $\beta\in\Sha(J/\Q)[n]$ such that
+$\pair{\alpha}{\beta}_{\ct}$ has order $n$. The subgroup generated by $\alpha,\beta$ is a direct summand isomorphic to $(\Z/n)^2$.
+\end{proposition}
+\begin{proof}
+Write $E=F(\lambda)$ with $\lambda^n=\ell$. This has degree $n$ over $F$ by the valuation at any place above $\ell$. It is cyclic with generator $\sigma(\lambda)=\zeta\lambda$. For $\eta=\zeta,1$ let $P_\eta$ be the point of $C_E$ given by
+\[
+                X=\eta Y,\qquad Z=\lambda W.
+\]
+Indeed the two equations give a line on $S_E$, and the plane section cuts it in a single point. The line cannot lie in the smooth plane curve of degree $n\ge3$. Put $D'=P_\zeta-P_1$. With $h=(X-\zeta Y)/(X-Y)$ the divisor identity
+\[
+       \sum_{i=0}^{n-1}\sigma^iD'=\divi_C(h)
+\]
+follows by restricting the two plane sections of $S$. This identity includes intersection multiplicities. In particular $[D']$ defines a cyclic cocycle in $H^1(E/F,J(E))$ by giving its value at $\sigma$. Inflate it to $F$ and corestrict to $\Q$ to obtain $\beta$. The cyclic cohomology class is killed by $n$, so $n\beta=0$.
+
+Under $H^1(\Q,J)\to H^1(\Q,\Pic\ol C)$ the image of $\beta$ is the Hochschild--Serre image of $\B|_C$, up to sign. Indeed the cyclic algebra has two-cocycle $h^{\lfloor(i+j)/n\rfloor}$ on $\sigma^i,\sigma^j$ with $0\le i,j<n$. Its divisor is the coboundary of $i\mapsto \sum_{b=0}^{i-1}\sigma^bD'$. Passing to divisor classes gives the stated one-cocycle, and the map commutes with corestriction. We choose the sign of $\beta$ accordingly.
+
+At each finite place $v$, the local Brauer class on $C$ is constant. To see this, subtract the constant class of invariant $\nu$ for $v=\ell$, or zero elsewhere. The difference evaluates to zero on every closed point by Lemma~\ref{away} and Proposition~\ref{eval}, since restriction of the invariant multiplies it by the local degree. Lichtenbaum duality for a smooth projective curve over a $p$-adic field \cite[pp.~120--121]{Lich} gives injectivity of the pairing of the Brauer group with divisor classes on the Brauer side. Thus the difference is zero. At the real place the symbol itself is zero. The map $H^1(\Q_v,J)\to H^1(\Q_v,\Pic\ol C)$ is injective since $C$ has a local point and the degree sequence splits locally. Consequently $\beta$ is locally trivial.
+
+By the compatibility of the Brauer--Manin and Cassels--Tate pairings \cite[Theorem~6.1, p.~20]{CV}, applied to the curve with Albanese torsor $\Pic^1_C$, we obtain
+\[
+                    \pair{\alpha}{\beta}_{\ct}=\pm\nu .
+\]
+We use the principal polarization of $J$ to identify it with its dual. Also $\pair{\alpha}{\alpha}_{\ct}=0$ by the same theorem applied to the zero Brauer class, since $\alpha$ is the boundary of $1$ in the degree sequence. By Poonen and Stoll \cite[Corollary~4, Theorem~5 and Corollary~6, pp.~1120--1121]{PS}, the pairing is antisymmetric and the characteristic class of the principal polarization is $[\Pic_C^{g-1}]=(g-1)\alpha$. In particular
+\[
+  \pair{\beta}{\beta}_{\ct}
+  =(g-1)\pair{\beta}{\alpha}_{\ct}
+  =\begin{cases}0& n\text{ odd},\\[2pt]1/2& n\text{ even}\end{cases}
+  \qquad\text{in }\Q/\Z,
+\]
+since $g-1=n(n-3)/2$. This gives the asserted alternation criterion.
+
+The pairing matrix on the two generators, with entries in $\frac1n\Z/\Z\simeq\Z/n$, has determinant a unit. Thus there are no relations beyond $n\alpha=n\beta=0$, and the pairing restricts to a perfect pairing on their span. Pairing an arbitrary class with the span and then applying the inverse of this perfect pairing gives a retraction. This proves the direct summand assertion without a finiteness hypothesis.
+\end{proof}
+
+\begin{remark}[Alternation on quartics]\label{quartic}
+Poonen and Stoll already give a locally soluble genus-two curve whose Jacobian has a nonalternating pairing \cite[Proposition~28, p.~1140]{PS}. In the case $n=4$ here, the curves are smooth plane quartics with points everywhere locally. The class $\alpha$ has order four and is indivisible by two in $\Sha(J/\Q)$, by the retraction above. The pairing on the entire group is nonalternating since $\pair{\beta}{\beta}_{\ct}=1/2$. Its restriction to the two-torsion is alternating, since the characteristic class is $2\alpha$. More generally, for even $n$ the pairing is alternating on $\Sha(J/\Q)[n/2]$.
+
+This distinction matters for the first sentence of the proof of \cite[Corollary~6.2, p.~18 of the preprint]{BC}. Local degree-one divisors do not imply alternation on the whole group, even for plane quartics. The numerical conclusion of that corollary still follows once the indivisibility of $\alpha$ by two has been established. Indeed for any such quartic over a number field with local degree-one divisors, $4\alpha=0$ and $\pair{\alpha}{\alpha}_{\ct}=\pair{\alpha}{2\alpha}_{\ct}=0$ by \cite[Theorem~5]{PS}. Here is an elementary completion. The radical of the Cassels--Tate pairing is divisible \cite[p.~1110]{PS}, so indivisibility gives some $x$ with $\pair{\alpha}{x}_{\ct}\ne0$. Let $k$ be the order of $x$ modulo $\langle\alpha\rangle$, finite by torsion. The nonzero pairing is killed by $k$ and by four. Thus $k$ is even. For $y=(k/2)x$ we have $y\notin\langle\alpha\rangle$ but $2y=j\alpha$. The integer $j$ must be even, since otherwise $2(y-\lfloor j/2\rfloor\alpha)=\alpha$. Hence $y-(j/2)\alpha$ and the element of order two in $\langle\alpha\rangle$ give independent two-torsion classes.
+\end{remark}
+
+\section{An arithmetic progression in a Lefschetz pencil}\label{pencil}
+
+Fix $s$ sufficiently large as in Lemma~\ref{covermono}. There are arbitrarily large primes $\ell$ satisfying \eqref{ellchoice} by Dirichlet's theorem. For one large enough to apply Proposition~\ref{frobenius}, choose $t_0$ accordingly. We are free to take $t$ arbitrarily large in that residue class.
+
+\begin{lemma}\label{Lefschetz}
+For all sufficiently large positive lifts $t$ the pencil
+\begin{equation}\label{planes}
+             Z-sX-tY=uW,\qquad u\in\PP^1
+\end{equation}
+on $S_\C$ is a Lefschetz pencil. It has $n(n-1)^2$ singular members, each with a single ordinary node. All its members are geometrically integral. The same descriptions hold after reduction outside a finite set of primes.
+\end{lemma}
+\begin{proof}
+The member at infinity is the smooth curve $W=0$. The base locus consists of $n$ distinct points by separability of \eqref{residual} and $s^n\ne1\bmod\ell$. The two defining equations of the axis therefore give independent differentials on the surface at the base points. No member is singular there.
+
+On $W=1$ write $x=X/W,y=Y/W,z=Z/W$ for this calculation. A critical point of $u=z-sx-ty$ has $z\ne0$, since the surface gradient otherwise has zero last component. Put $a=x/z,b=y/z$. The critical equations give
+\begin{equation}\label{critical}
+ a^{n-1}=s,\qquad b^{n-1}=-t,\qquad
+ z^n=\frac{\ell}{1-sa-tb},\qquad u=z(1-sa-tb).
+\end{equation}
+No denominator vanishes when $t$ is sufficiently large, by absolute values. The Hessian of $z-sx-ty$ as a function of $x,y$ is
+\[
+ \frac{n-1}{z}
+ \begin{pmatrix}
+ a^{n-2}-s^2 & -st\\
+ -st & -b^{n-2}-t^2
+ \end{pmatrix}.
+\]
+The inner determinant is $-a^{n-2}b^{n-2}(1-sa-tb)$, nonzero. Thus these are ordinary quadratic critical points.
+
+The corresponding values satisfy $u^n=\ell(1-sa-tb)^{n-1}$. If
+$1-sa-tb=\xi(1-sa'-tb')$ with $\xi^{n-1}=1$, then
+\[
+             t(b-\xi b')=(1-sa)-\xi(1-sa').
+\]
+If $b\ne\xi b'$ the left side grows in absolute value at least as a positive constant times $t^{n/(n-1)}$. The right side is bounded in terms of $s,n$. Otherwise the argument in Lemma~\ref{covermono} shows $\xi=1$ and $a=a'$, hence $b=b'$. The $n$ choices of $z$ for each pair give distinct critical values as well. This gives the asserted count.
+
+A nonreduced plane curve is singular along a component. If a reduced plane curve of degree $n$ splits as curves without common components of degrees $d$ and $n-d$, they meet with total multiplicity $d(n-d)\ge n-1>1$. One ordinary node contributes at most one to that intersection. These observations exclude reducible members. All the preceding conditions persist over algebraic closures of the residue fields outside finitely many primes, by discarding characteristics dividing $2n(n-1)$, the coefficients needed to be units, and the nonzero algebraic quantities in the calculation. Equivalently one can spread out the finite transverse intersection with the smooth locus of the dual surface.
+\end{proof}
+
+\begin{proposition}\label{ap}
+There is a progression of integers $m$ prime to $\ell$ such that every $C_m$ is smooth and everywhere locally soluble.
+\end{proposition}
+\begin{proof}
+Discard the finitely many bad reductions in Lemma~\ref{Lefschetz}, the primes dividing $n\ell$ and all primes $q$ up to a bound where $q+1-2g\sqrt q>2$ holds thereafter. At every remaining prime, any member of the reduced pencil has a smooth rational point. Indeed its normalization is geometrically integral of genus at most $g$, and at most two points lie over the possible node. Apply Hasse--Weil. Hensel's lemma gives a local point for the corresponding characteristic-zero curve, also when the reduced member is $W=0$.
+
+At any discarded prime $q\ne\ell$ we may take $m$ sufficiently divisible by $q$. Substitute $W=m(Z-sX-tY)/\ell$ and fix $(Y,Z)=(1,0)$. At $m=0$ the equation has the simple root $X=1$ over $\Q_q$. The root persists in a $q$-adic neighborhood by Hensel's lemma. Explicitly at $X=1$ the error has valuation tending to infinity with $v_q(m)$, whereas the derivative tends to $n\ne0$.
+
+At $\ell$ take $m\equiv1\bmod\ell$ and use Proposition~\ref{eval}. The real section has a point for every $m\ne0$. Indeed for even $n$ on the plane the form is negative at $(X,Y,Z,W)=(0,1,t,0)$ and positive at $(1,0,0,-ms/\ell)$. For odd $n$ an odd homogeneous form on a real plane has a zero by continuity on the unit sphere.
+
+These finite conditions give a progression by the Chinese remainder theorem. At most finitely many integers in it index singular curves by Lemma~\ref{Lefschetz}. A further progression avoids these values.
+\end{proof}
+
+\section{Integral vanishing cycles}\label{cycles}
+
+We spell out the integral input because irreducibility over a characteristic-zero coefficient field by itself would be insufficient at a prescribed prime. For a smooth reference fiber let $V_\Z$ be its integral first homology with unimodular alternating intersection pairing $(\, ,\,)$. Let $\delta_i$ be the vanishing cycles for a distinguished system of paths to the distinct critical values, disjoint except at the reference point.
+
+\begin{lemma}\label{vanishing}
+The $\delta_i$ span $V_\Z$ over $\Z$. They lie up to sign in one orbit of the monodromy group of the pencil. The group is generated by the transvections
+\[
+                 T_{\delta_i}(x)=x+(x,\delta_i)\delta_i ,
+\]
+where one can invert a local generator to choose this sign.
+\end{lemma}
+\begin{proof}
+By the Lefschetz hyperplane theorem $H_1(S_\C,\Z)=0$. The integral vanishing cycles generate the kernel of the map from the homology of the section to that of the surface. Equivalently, blow up the simple base points. The resulting Lefschetz fibration has sections from the exceptional curves. By van Kampen its first homology is obtained from that of the fiber by killing the vanishing cycles. The blow-up has the same first homology as $S_\C$. For integral generation, conjugacy and the Picard--Lefschetz formula see \cite[pp.~11--12 of the linked text, \S\S3.3--3.4]{Sch}.
+
+Here is why conjugacy applies to the pencil with our prescribed axis. The dual surface is irreducible, being the image of the tangent-plane map. At a plane with only one nondegenerate quadratic contact it is smooth. Our line in the dual space meets it transversely, since in the chart $W=1$ the parameter subtracts a constant at the critical point. The line can be joined to a general line within the nonempty Zariski open set of lines meeting the dual surface transversely in its smooth locus and having simple base locus. Along such a path the punctured lines are identified up to isotopy, by following the distinct intersection points. Their monodromy images in the full smooth hyperplane family agree up to change of base point. For a general line, Zariski's theorem gives surjectivity on the fundamental group of the complement. Meridians at smooth points of an irreducible hypersurface are conjugate. This proves conjugacy in the group of the pencil. The local formula gives the displayed transvections, and the meridians generate the fundamental group of the punctured parameter line.
+\end{proof}
+
+\begin{corollary}\label{irr}
+For every prime $p$ the representation of geometric monodromy on $V_\Z/pV_\Z$ is absolutely irreducible.
+\end{corollary}
+\begin{proof}
+A nonzero invariant subspace over $\ol{\F}_p$ contains a vector pairing nontrivially with some $\delta_i$, by spanning and nondegeneracy. Subtracting the vector from its transvection gives a nonzero multiple of $\delta_i$. Conjugacy and spanning give the whole space.
+\end{proof}
+
+\section{The symplectic images}\label{monodromy}
+
+For completeness we give a short generation argument in this setting. It uses that the ground field is prime and that the transvections form a single orbit. No classification of finite linear groups is needed.
+
+\begin{lemma}\label{generation}
+For every odd prime $p$ the reduction of geometric monodromy is $\Sp(V_\Z/pV_\Z)$.
+\end{lemma}
+\begin{proof}
+Put $V=V_\Z/pV_\Z$ and let $G$ denote the reduced group. Let
+$\Delta=\{v\in V\setminus\{0\}:T_v\in G\}$. This set spans, is $G$-stable and is closed under nonzero scalar multiples, since $T_{av}=T_v^{a^2}$ with exponents read in $\F_p$. For $v,w\in\Delta$ with $(v,w)\ne0$, all nonzero vectors in their plane are in $\Delta$. Indeed one obtains $v+c w$ by powers of $T_w$ and then rescales.
+
+Join vertices of $\Delta$ when they pair nontrivially. This graph is connected. The generators preserve the span of each component, and distinct components have orthogonal spans. These spans are nonzero and the whole representation is irreducible by Corollary~\ref{irr}.
+
+Let $v,w\in\Delta$ be independent and orthogonal. There is $b\in\Delta$ pairing nontrivially with both. To see this take a shortest path from $v$ to $w$. If it has length at least three, replace its first two interior vertices by their sum. That sum belongs to $\Delta$ and pairs nontrivially with both adjacent vertices by minimality of the path. This shortens it, a contradiction.
+
+We can also arrange $(b,v+w)\ne0$. If it vanishes, take a shortest path from $b$ to any vertex $c$ with $(c,v+w)\ne0$, which exists by spanning. If this path has length at least two, add its penultimate vertex to the last. The result still pairs nontrivially with $v+w$ and it is adjacent to the vertex two steps before the last, contradicting minimality. Thus $(b,c)\ne0$. If $c$ already pairs nontrivially with both $v,w$, use $c$ in place of $b$. Otherwise it pairs nontrivially with exactly one of them. In $b+ac$ at most one nonzero choice of $a$ cancels that pairing. Choose a different nonzero $a$, possible even for $p=3$. The resulting vertex has all three required pairings nonzero.
+
+Now form $v+b$, then $v+b+w$, then $v+w$, subtracting $b$ in the last step. Each step is allowed by the nonorthogonal-plane property. Hence $\Delta\cup\{0\}$ is closed under addition, and equals $V$.
+
+For clarity, transvections in all directions with all parameters generate $\Sp(V)$. They carry any nonzero vector $x$ to any other $y$. If $(x,y)\ne0$, use direction $y-x$ with parameter $(x,y)^{-1}$. In the other case pass through a vector outside the two orthogonal hyperplanes. Having matched the first vector $e$ of a symplectic basis, let $f'$ be the current image of its partner $f$, so $(e,f')=(e,f)=1$. If $(f',f)\ne0$ the same operation uses direction $f-f'$ in $e^\perp$. Otherwise first replace $f'$ by $f'+e$ using direction $e$ and then apply the operation. This fixes $e$ and matches the partner. Induct on the orthogonal complement.
+\end{proof}
+
+\subsection*{Lifting the images}
+
+\begin{lemma}\label{lift}
+For every odd prime $p$ the closure of geometric monodromy on $V_\Z\otimes\Z_p$ is $\Sp_{2g}(\Z_p)$. Moreover a closed subgroup of $\GSp_{2g}(\Z_p)$ with the full image modulo $p^2$ equals $\GSp_{2g}(\Z_p)$.
+\end{lemma}
+\begin{proof}
+For matrices congruent to $I$ modulo $p^k$ use
+\[
+      I+p^k M\longmapsto M\bmod p,\qquad k\ge1.
+\]
+This injects each successive congruence quotient of $\Sp$ into $\mathfrak{sp}_{2g}(\F_p)$ additively. Geometric monodromy contains an integral transvection with direction nonzero modulo $p$. By Lemma~\ref{generation} its conjugates give lifts of transvections in all nonzero directions $v$ modulo $p$. Their $p^k$th powers give the operators $N_v(x)=(x,v)v$ in this quotient. Under the symplectic identification of $\mathfrak{sp}$ with symmetric bilinear forms these operators correspond up to sign to rank-one squares. Such forms span in odd characteristic by polarization. Thus geometric monodromy supplies the whole successive quotient at every level. Lifting successively proves the first assertion.
+
+For $\GSp$ the corresponding space is $\mathfrak{gsp}$. It is spanned by $\mathfrak{sp}$ and the additional direction from $\operatorname{diag}(I_g,(1+p^k)I_g)$. Thus the full group gives all of $\mathfrak{gsp}$ in each successive quotient. A subgroup as in the second assertion gives the full first quotient and hence all subsequent ones, by
+\[
+    (I+p^k M)^p\equiv I+p^{k+1}M\pmod{p^{k+2}},
+    \qquad k\ge1,\quad p\ge3 .
+\]
+Closedness proves the assertion.
+\end{proof}
+
+\section{Specialization and the Mumford--Tate group}\label{specialization}
+
+Let $U\subset\PP^1_\Q$ be the smooth locus in the base of the pencil. The smooth family over $U$ has a relative Jacobian. By comparison between topological and \'etale monodromy, its geometric representations on the finite torsion groups are the reductions of the integral homology representations just considered. One can see this over $\C$ from the description of the Jacobian as a complex torus with homology lattice $V_\Z$ and the equivalence of finite \'etale covers with finite topological covers. The change from $u$ to $m$ is a projectivity, so the monodromy is unchanged.
+
+At odd $p$ geometric monodromy contains the full symplectic group on the Tate module by Lemma~\ref{lift}. Arithmetic monodromy lies in the similitude group by the Weil pairing and its multiplier is the cyclotomic character. This character maps $\Ga$ onto $\Z_p^\times$, hence arithmetic monodromy is $\GSp_{2g}(\Z_p)$.
+
+\begin{lemma}\label{finitehit}
+Let a finite quotient $G$ of the arithmetic fundamental group of a nonempty open subset of $\PP^1_\Q$ be given. In any arithmetic progression of integers there is a further progression of points of the open subset at which the specialization image is the full group $G$.
+\end{lemma}
+\begin{proof}
+Apply Hilbert irreducibility over $\Q$ to the corresponding connected finite Galois cover, after the affine substitution for the given progression. The integer form of the theorem gives one integer $m_0$ in the progression with connected fiber, hence full specialization group. Equivalently, use a primitive element for the corresponding extension of $\Q(m)$ and preserve the degree of its minimal polynomial \cite[Chapter~3, \S\S3.3--3.5]{Serre}.
+
+For each conjugacy class of $G$, Chebotarev gives a distinct good rational prime at which the specialization at $m_0$ has that Frobenius class. Here we may exclude finitely many primes. In particular the finite \'etale $G$-torsor spreads out over an open integral model and $m_0$ reduces inside that open at each chosen prime. Any parameter congruent to $m_0$ at the chosen primes then gives the same Frobenius classes in $G$, by base change of the torsor. Thus its specialization image meets every conjugacy class. No proper subgroup has this property. Indeed the action on the cosets of a proper subgroup is transitive of degree greater than one, so the average number of fixed points is one, and the identity fixes more than one point. Some group element therefore fixes no coset. The congruences define a further progression as required, after avoiding any omitted base points.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Enlarge $\mathcal P$ to include $5$. In Lemma~\ref{finitehit} use the single finite quotient given by the joint representation on $J[2]$ and $J[p^2]$ for $p\in\mathcal P$. Start with the progression in Proposition~\ref{ap}. The new progression retains the period, index and direct summand by Corollary~\ref{index} and Proposition~\ref{pairing}. On $J[2]$ the specialization image contains the geometric monodromy, giving absolute irreducibility by Corollary~\ref{irr}. At every specified odd prime the specialization image on the full Tate module equals $\GSp_{2g}(\Z_p)$ by Lemma~\ref{lift}.
+
+In particular the connected algebraic monodromy group at $5$ is the full group $\GSp_{2g,\Q_5}$. For an abelian variety the inclusion due to Piatetski-Shapiro, Borovoi and Deligne places this connected group inside $\MT(J_m)_{\Q_5}$, see \cite[p.~651, \S1.5(2)]{Com}. The polarization gives the reverse containment in $\GSp$. This proves the claimed Mumford--Tate equality by base change. Only the known inclusion is used.
+
+Finally the smooth fibers in the progression have infinitely many geometric isomorphism classes. If there were only finitely many, the map to the moduli space of smooth curves for $g\ge2$, or the $j$-invariant for $g=1$, would be constant by density. The family would be isotrivial over $\C$. Indeed the generic fiber would become isomorphic to a fixed curve after a finite extension of the parameter field, and the isomorphism spreads out on a nonempty open of the corresponding finite cover. Its monodromy on rational first homology would then be finite. This contradicts the nontrivial transvections of infinite order in Lemma~\ref{vanishing}.
+\end{proof}
+
+\section{Joint images on all Tate modules}\label{adelic}
+
+We now strengthen the finite-prime conclusion. The argument up to Theorem~\ref{main} is independent of the two monodromy and specialization results used in this section.
+
+Write $\widehat\Z=\prod_p\Z_p$. For even $n$ put $H=\GSp_{2g}(\widehat\Z)$. For odd $n$ let $Q$ be the symplectic quadratic refinement modulo two of the universal plane-curve family in Proposition~\ref{universal}, and set
+\[
+  H=\{A\in\GSp_{2g}(\widehat\Z):A\bmod2\in O(Q)\}.
+\]
+Thus $Q(v+w)=Q(v)+Q(w)+(v,w)$ on $V_\Z/2V_\Z$. Groups are specified up to conjugacy from the choice of symplectic basis. Denote the image of $H$ at $p$ by $H_p$. In particular $H_p=\GSp_{2g}(\Z_p)$ at every odd $p$.
+
+\begin{theorem}\label{joint}
+The progression in Theorem~\ref{main} can be chosen to satisfy the following additional properties. Let $H_m$ be the joint Galois image on all Tate modules of $J_m$.
+\begin{enumerate}
+\item Every $m$ in the progression has image $H_2$ on $T_2J_m$.
+\item For every $A>0$, all but $O_A(B/(\log B)^A)$ of the integers $m$ in the progression with $|m|\le B$ satisfy
+\[
+  H_m\subseteq H,\qquad
+  [H:H_m]=
+  \begin{cases}
+     1& n\text{ even},\\
+     2& n\text{ odd}.
+  \end{cases}
+\]
+For these $m$ the joint image on all odd Tate modules is $\prod_{p\ \mathrm{odd}}\GSp_{2g}(\Z_p)$.
+\end{enumerate}
+The implied constant may depend on the pencil. In particular for even $n$ a density-one subset of the progression has full adelic image.
+\end{theorem}
+
+\begin{proposition}\label{universal}
+The image of integral monodromy of the pencil on $V_\Z$ is the image for the universal family of smooth plane curves of degree $n$. In even degree this is $\Sp_{2g}(\Z)$. In odd degree it is the full inverse image of $O(Q)$ in $\Sp_{2g}(\Z)$.
+\end{proposition}
+\begin{proof}
+The connection between complete-intersection families and sections of a fixed smooth surface is treated by Banerjee and Salter \cite[Theorem~B and Remark~1.2, p.~2, and Lemma~9.2, pp.~36--37]{BS}. Here we give a short normality argument for the specific pencil.
+
+Over $\C$ let $\mathcal T$ parametrize triples $(S',M,P)$ where $S'$ is a smooth degree-$n$ surface in $\PP^3$, $M$ is a Lefschetz pencil of planes on $S'$ with simple base points, and $P\in M$ cuts a smooth curve. The parameter space of pairs $(S',M)$ is a nonempty Zariski open of a product of the space of surfaces and a Grassmannian. Use pencils transverse to the smooth locus of the dual surface and avoiding the singular locus. The projection forgetting $P$ is a topological fiber bundle, since locally the distinct critical values move continuously in a projective line bundle. It follows that the image of the fundamental group of our punctured pencil is normal in the image for $\mathcal T$.
+
+The latter image is the universal one. Indeed forgetting $M$ has surjective map on fundamental groups. The triples form a nonempty Zariski open in the $\PP^2$-bundle of all lines through $P$ over the smooth parameter space of pairs $(S',P)$ with $S'$ and $P\cap S'$ smooth. Loops in that bundle can be moved off the proper complex algebraic subset omitted, and the bundle has connected fiber. The monodromy of these pairs contains the universal one by taking a nonzero ternary form $F$ defining a smooth curve and mapping it to
+\[
+             S': F(X,Y,Z)+W^n=0,\qquad P: W=0 .
+\]
+The space of such forms maps to the projective space of smooth plane curves with connected fiber $\C^\times$. Conversely the vector spaces defining the planes along any loop of pairs admit a periodic frame, since $\mathrm{GL}_3(\C)$ is connected. In that frame the sections define a loop of smooth plane curves in a fixed plane.
+
+A small meridian about one singular member of our pencil is a universal meridian about a plane curve with one ordinary node. Indeed in a local frame for the planes, the smoothing parameter at the node has nonzero derivative by the critical-point calculation in Lemma~\ref{Lefschetz}. The universal discriminant is irreducible, by projecting the incidence of a singular point and a form singular there, a projective bundle over the plane. A form with a unique ordinary node is a smooth point of this discriminant, as seen by varying the value at the node. The fundamental group of the complement is normally generated by one such meridian. A loop bounds a disc in the full projective space, and one can move its interior to avoid the singular locus and meet the smooth locus transversely at finitely many points. The resulting meridians are conjugate up to inversion. Normality now proves the equality of images.
+
+The description of the universal integral image is Beauville's theorem \cite[Th\'eor\`eme~4, p.~11]{Bea}, also recalled in \cite[p.~1033]{LSTX}. In odd degree the refinement is the one associated to the theta characteristic $\mathcal O_C((n-3)/2)$. In degree three it assigns one to each nonzero vector, and $O(Q)=\Sp_2(\F_2)$. An independent proof of the even-degree assertion modulo two appears in Appendix~\ref{app2}.
+\end{proof}
+
+\begin{lemma}\label{familyH}
+The joint arithmetic image of the family is $H$ and its joint geometric image is $K=H\cap\Sp_{2g}(\widehat\Z)$.
+\end{lemma}
+\begin{proof}
+By comparison as in \Sref{specialization}, the geometric image is the closure of the integral image. Recall that $\Sp_{2g}(\Z)$ is dense in $\Sp_{2g}(\widehat\Z)$. Indeed powers of integral transvections give all transvections with parameter supported at one prime by the Chinese remainder theorem and passage to the limit. Locally these generate the reduction by the basis argument of Lemma~\ref{generation}. Their $p^k$th powers give all successive congruence quotients as in Lemma~\ref{lift}. This works also at two, since rank-one symmetric matrices span all symmetric matrices even in characteristic two, by expanding $(v+w)(v+w)^t-vv^t-ww^t$. The finite-index congruence condition in Proposition~\ref{universal} thus gives exactly $K$.
+
+In odd degree the arithmetic image normalizes the geometric one. If $h$ is its reduction modulo two, the difference $Q\circ h-Q$ is an invariant linear form for geometric monodromy. It vanishes by Corollary~\ref{irr}. Hence the arithmetic image lies in $H$ in both parities. The multiplier is the full cyclotomic character over $\Q$, with image $\widehat\Z^\times$. Since $K$ is already present, the arithmetic image equals $H$.
+\end{proof}
+
+\begin{lemma}\label{commutator}
+Put $H'=\ol{[H,H]}$. Then $[K:H']$ is one for even $n$ and two for odd $n$. In either case $H'$ contains the product of all odd symplectic groups with trivial component at two.
+\end{lemma}
+\begin{proof}
+The multiplier is abelian, so $H'\subseteq K$. The group $K$ is topologically generated by the conjugate vanishing transvections from Lemma~\ref{vanishing}. Their directions are primitive since a nonseparating vanishing circle has a dual loop intersecting it once. Nonseparation follows from irreducibility of the nodal member. In particular $K/H'$ is topologically generated by one class.
+
+For even $n$ take three coordinate vectors $e_1,e_2,e_3$ of a Lagrangian half of a symplectic basis, possible since $g\ge3$. The seven primitive directions below are all conjugate to a vanishing direction under the integral symplectic group. Their transvections commute and satisfy
+\[
+ T_{e_1+e_2+e_3} T_{e_1} T_{e_2} T_{e_3}
+       =T_{e_1+e_2}T_{e_1+e_3}T_{e_2+e_3}.
+\]
+Indeed expansion gives the same sum of rank-one operators since all cross products of the operators vanish. Thus four times the generating class equals three times that class, proving triviality.
+
+For odd $n$, take an integral symplectic basis beginning with one vanishing direction. In that basis $\operatorname{diag}(I_g,-I_g)$ belongs to $H$ since it reduces to the identity modulo two. It conjugates the associated transvection to its inverse. Hence $[K:H']\le2$. To see equality, on $O(Q)$ consider the Dickson invariant
+\[
+                       \epsilon(A)=\operatorname{rank}(I-A)\bmod 2 .
+\]
+Here is a direct verification that it is a nonzero character. The group is generated by reductions of the vanishing transvections by Lemma~\ref{familyH}, and each such $T_v$ has $Q(v)=1$ since $Q$ is invariant. Put $D=\ker(I-A)$, so $\im(I-A)=D^\perp$. If $v\notin D^\perp$, the new fixed space of $AT_v$ is $D\cap v^\perp$, of codimension one in $D$, since $Av\notin D^\perp$. If $v\in D^\perp$, solve $(I-A)x=Av$. Then $Q(x)=Q(x+v)$ gives $(x,v)=1$. Thus $x$ is fixed by $AT_v$ and lies outside $D$, while every vector of $D$ stays fixed. The dimension increases by exactly one since the matrices differ by rank one. Right multiplication by each generator therefore switches parity. This proves the character assertion. Reduction gives a character of $H$ nonzero on $K$, with kernel on $K$ exactly $H'$. The assertion on odd components follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{joint}]
+In the finite quotient of \Sref{specialization} include $J[8]$ in place of $J[2]$. Thus the projection of $H_m$ to $H_2$ is full modulo eight. This implies equality on the two-adic group. Indeed $H_2$ contains every principal congruence subgroup of level $2^j$ with $j\ge1$. Starting at $j=2$, each successive congruence quotient identifies with the same space $\mathfrak{gsp}_{2g}(\F_2)$ by the argument of Lemma~\ref{lift}. The full quotient at $j=2$ is supplied by the image modulo eight and
+\[
+            (I+2^j M)^2\equiv I+2^{j+1}M\pmod{2^{j+2}},\qquad j\ge2
+\]
+gives all remaining quotients.
+
+The relative Jacobian over the nonempty smooth open in the $m$-line is a principally polarized, nonisotrivial family. Indeed the infinite-order transvections on first homology rule out isotriviality. Its joint image $H$ is open by Lemma~\ref{familyH}. Hence the integer specialization theorem of Landesman, Swaminathan, Tao and Xu \cite[Theorem~1.1 and Remark~1.2, p.~997]{LSTX} gives $[H:H_m]=[K:H']$ with the stated exceptional bound. The estimate over all integers implies the same bound on a fixed progression. Lemma~\ref{commutator} computes the index.
+
+Finally $H_m\cap K\subseteq H'$ since the kernel of the cyclotomic character on $\Ga$ is the closed commutator subgroup by Kronecker--Weber. Both $H$ and $H_m$ have the full multiplier, so $[H:H_m]=[K:H_m\cap K]$, as in \cite[\S4D, p.~1014]{LSTX}. Thus for the indicated specializations $H_m\cap K=H'$. All odd symplectic components occur jointly, and the full multiplier gives the asserted product of odd similitude groups.
+\end{proof}
+
+\section{Small choices of the pencil}\label{examples}
+
+The following choices of $(\ell,s,t)$ work in Theorem~\ref{main}. They specify the pencil before Hilbert specialization. No effective modulus for the final progression is asserted. The column $R$ lists all rational roots of \eqref{residual} over $\F_\ell$, with $t_0=t\bmod\ell$. The last column gives the common value of $\chi_1(f(x))$ on $R$ using the indicated reduced root of unity.
+\begin{center}
+\begin{tabular}{rrrrrcr}
+\toprule
+$n$ & $\ell$ & $s$ & $t$ & $\zeta$ & $R$ & $c$\\
+\midrule
+3 & 19 & 3 & 2 & 7 & $\{14\}$ & 2\\
+4 & 97 & 3 & 4 & 22 & $\{4\}$ & 3\\
+5 & 151 & 2 & 1 & 8 & $\{99,113\}$ & 1\\
+6 & 73 & $-2$ & 5 & 9 & $\{38\}$ & 5\\
+7 & 197 & $-1$ & 2 & 36 & $\{192\}$ & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In each row $\ell\equiv1\bmod n$. The stronger sufficient condition \eqref{ellchoice} can be relaxed. The only other local requirement on $\ell$ is that it be an $n$th power at $q\mid n$. Indeed $v_q(\ell-1)\ge v_q(n)+1$ for odd $q\mid n$ and $v_2(\ell-1)\ge v_2(n)+2$ for even $n$ in these rows. Apply the logarithm on $1+q\Z_q$ for odd $q$ and $1+4\Z_2$ for $q=2$.
+
+Direct substitution of $0\le x<\ell$ verifies $R$, the simplicity of its roots and the entries in the last column. There is no root at infinity since $s^n\ne1\bmod\ell$. A root with $x=0$ or $sx+t=0$ would be rational and is excluded by the list. After division by the displayed linear factors the remaining polynomial has degree two or three for $n=3,4,5$, so absence of further rational roots gives irreducibility. For $n=6,7$ write $h$ for the single rational root. Vectors in the following table denote polynomials in ascending powers of $x$.
+\begin{center}
+\begin{tabular}{rll}
+\toprule
+$n$ & $r$ & $U_d$\\
+\midrule
+6 & $(63,60,22,34,12)$ & $U_2=(46,4,19,65,52)$\\
+7 & $(72,59,16,59,95,12)$ & $U_2=(102,152,61,22,102,83)$\\
+  & & $U_3=(86,109,140,149,160,195)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+By multiplication and repeated squaring modulo $\ell$ one checks
+\[
+  F_0=(1-s^n)(x-h)(x^{n-1}-r),\qquad
+  U_d(x)(x^{\ell^d}-x)\equiv1\pmod{x^{n-1}-r}.
+\]
+Thus no irreducible factor of degree $d$ occurs in the last factor, for $d=2$ in degree five and for $d=2,3$ in degree six. There is no linear factor either. This proves irreducibility in both cases. Lemma~\ref{orbit} now applies, including the row with two rational roots.
+
+For the critical values in Lemma~\ref{Lefschetz} an independent finite check suffices. For each of the following primes $q$, both $A^{n-1}=s$ and $B^{n-1}=-t$ have $n-1$ distinct roots in $\F_q$. The last column counts distinct nonzero values of $(1-sA-tB)^{n-1}$ over all pairs.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$n$ & $q$ & number of values\\
+\midrule
+3 & 59 & 4\\
+4 & 439 & 9\\
+5 & 257 & 16\\
+6 & 3061 & 25\\
+7 & 1657 & 36\\
+\bottomrule
+\end{tabular}
+\end{center}
+The roots in characteristic zero are algebraic integers. Reduce at a prime over $q$ in their common splitting field. Since both reduced polynomials have simple roots, their root sets reduce bijectively to the two lists. A zero or collision in characteristic zero would persist after reduction. As $q\ne\ell$, the checks give precisely the nonvanishing and separation required by \eqref{critical}. This verifies the pencil in all five cases. The arguments from Proposition~\ref{ap} onwards apply unchanged.
+
+\subsection*{Scope of the certificates}
+The optional script \texttt{paper/examples.gp} checks the first table and the remaining factors. In Lean, \texttt{Examples/Fibers.lean} checks the roots, the numerator of \eqref{f} modulo $n$th powers, and the polynomial certificates. The omitted denominator is an $n$th power since the exponents sum to zero modulo $n$. The file \texttt{Examples/Slopes.lean} gives the two lists for each $q$ and verifies the last table.
+
+There are also general Lean proofs. \texttt{Index} checks the character and index deductions from the local data, and \texttt{Cyclic} checks the divisor carry identity and the cocycle and torsion deductions from the norm identity. \texttt{Splitting} constructs the retraction from the two pairing values and the order bounds. \texttt{Parity} derives the diagonal statements from the characteristic class formula, and \texttt{Quartic} proves the last group-theoretic implication in Remark~\ref{quartic}. The geometric constructions, duality inputs and monodromy arguments are proved or cited in this text. They are outside the scope of the Lean files.
+
+\appendix
+\section{An elementary argument in characteristic two}\label{app2}
+
+Here is a separate proof of the mod-two assertion for even $n$ in Proposition~\ref{universal}, independent of the description of integral monodromy. Its geometric input is an odd relation among disjoint vanishing cycles.
+
+\begin{lemma}\label{linecycles}
+Suppose $n$ is even. In $V=V_\Z/2V_\Z$ the geometric monodromy group contains transvections in $n-1$ distinct, nonzero, pairwise orthogonal directions whose sum is zero.
+\end{lemma}
+\begin{proof}
+Over $\C$ put $\lambda^n=\ell$ and take the line $L$ on $S$ given by $X=Y$, $Z=\lambda W$. A general plane in
+\[
+             Z-\lambda W=h(X-Y)
+\]
+cuts $L$ and a smooth residual plane curve $R$ of degree $n-1$. Indeed the residual system has no base points away from $L$. On $L$ its equation, obtained by dividing the restricted equation of $S$ by $X-Y$, is
+\[
+                n(Y^{n-1}-h\lambda^{n-1}W^{n-1})=0.
+\]
+Thus it has no base points there either. Bertini applies and these $n-1$ intersections are transverse for general $h$. Smoothness and B\'ezout give irreducibility of $R$.
+
+A nearby smooth section is obtained by joining $L$ and $R$ by $n-1$ annuli at the nodes, after removing small discs. The core circles of the annuli are disjoint vanishing cycles. They sum to zero modulo two as the boundary of the punctured component on one side. This is the only relation, since for each pair of annuli a loop can be drawn crossing precisely that pair once each, by joining the ends on the two connected punctured components. In particular the classes are nonzero and distinct since $n-1\ge3$.
+
+Each individual transvection lies in the monodromy of the full smooth hyperplane family. To see this, the local smoothing parameter of a node has differential given up to scalar by evaluation of the plane variation at that node. This follows by writing the section locally as a function on the smooth surface and differentiating its critical value, using the invertible Hessian. Evaluations at distinct nodes are nonproportional linear forms on the space of plane variations. Thus the local discriminant branches are smooth and distinct. A meridian about a general point of any one branch gives the associated transvection by Picard--Lefschetz. Transport to a common nearby smooth fiber can be carried out in the complement of the branches in a small ball. The vanishing circles in the disjoint neighborhoods of the respective nodes are then the circles just described, up to orientation. Finally the surjectivity in the proof of Lemma~\ref{vanishing} puts all these transvections in pencil monodromy, after one change of reference fiber.
+\end{proof}
+
+\begin{lemma}\label{binary}
+Let $G\subseteq\Sp(V)$ be generated by transvections and act irreducibly on a symplectic space of dimension $2g$ over $\F_2$, and write $\Delta=\{v\ne0:T_v\in G\}$. Suppose $\Delta$ contains distinct pairwise orthogonal vectors with sum zero, in odd number at most $g$. Then $G=\Sp(V)$.
+\end{lemma}
+\begin{proof}
+The $G$-stable set $\Delta$ spans $V$ and contains $x+y$ whenever $x,y\in\Delta$ and $(x,y)=1$. Choose a relation of the indicated kind with the least odd length $r$, and denote its vectors by $u_1,\ldots,u_r$. Then $3\le r\le g$. No proper nonempty subcollection sums to zero, since it or its complement would give a shorter odd relation.
+
+For $x\in\Delta$ the support $\{i:(x,u_i)=1\}$ has even size. It has at most two elements. Otherwise choose three indices $i,j,k$ in it. Applying the three commuting transvections to $x$ gives $x+u_i+u_j+u_k\in\Delta$, which pairs with $x$ to one. Hence $u_i+u_j+u_k\in\Delta$. Replacing these three terms of the relation by their sum would shorten it. The terms in the shortened relation remain distinct and nonzero by minimal dependence.
+
+Every pair of indices occurs as a support. Indeed the graph of occurring pairs is connected, since the support vectors span the whole even subspace of $\F_2^r$ by nondegeneracy and the unique relation on the $u_i$. Given supports $\{i,j\},\{j,k\}$ we can arrange that their representatives pair to one, by adding $u_j$ to the first if necessary. Their sum then gives support $\{i,k\}$.
+
+Choose $a_i\in\Delta$ with support $\{i,r\}$ for $1\le i<r$. We may arrange
+\[
+                     (a_i,a_j)=1\qquad (i\ne j).
+\]
+In fact write $A_{ij}=(a_i,a_j)$. For distinct $i,j,k<r$ the vector $a_i+a_j+(1+A_{ij})u_r$ lies in $\Delta$ by the preceding construction. It pairs to zero with $a_k$, since otherwise a support of size four would occur. Thus $A_{ij}+A_{ik}+A_{jk}=1$. Keeping $a_1$ fixed and adding $u_r$ to $a_j$ whenever $j>1$ and $A_{1j}=0$ gives the assertion, including when $r=3$.
+
+The $u_i$ and $a_i$ span a nondegenerate subspace $U$ of dimension $2r-2$. Indeed the pairing matrix between $(u_i)_{i<r}$ and $(a_i)_{i<r}$ is the identity. Identify $U$ with
+\[
+     \{z\in\F_2^{2r}:\textstyle\sum_j z_j=0\}/\langle(1,\ldots,1)\rangle
+\]
+with its dot product. Label the coordinates by $i0,i1$ for $1\le i\le r$. The vector $u_i$ is the pair $i0,i1$ and $a_i$ is the pair $i0,r0$, a pair denoting the sum of the two coordinate vectors. The pairings and the unique relation among the $u_i$ verify this identification. Transvections in these directions permute the two indicated coordinates. Their edges form a connected graph on the $2r$ letters, so $G$ contains all permutations on this model acting trivially on $U^\perp$.
+
+Suppose first $r\ge5$. The projection onto $U$ of every $x\in\Delta$ is zero or a pair. Otherwise its smaller representative modulo complementation has weight between four and $r$, and a permutation can put its letters in distinct blocks $\{i0,i1\}$. This gives a support of size at least four. Let $B$ be the set of $b\in U^\perp$ such that $e+b\in\Delta$ for some pair $e$, hence for every pair. If $(b,b')=1$ for $b,b'\in B$, use disjoint pairs $e,e'$ and add $e+b$ to $e'+b'$. Their sum would have projection of weight four, impossible. Thus $B$ is totally orthogonal. Also any $c\in\Delta\cap U^\perp$ pairs trivially with $B$, since $(b,c)=1$ would give $b+c\in B$, contradicting total orthogonality. Consequently $B$ is orthogonal to the spanning set $\Delta$, so $B=\{0\}$.
+
+In this last situation $\Delta$ lies in $U\cup U^\perp$. Each generating transvection preserves $U$, so $U=V$ by irreducibility. But this gives $g=r-1$, contradicting $r\le g$.
+
+Hence $r=3$. Every nonzero vector of the resulting four-dimensional $U$ is represented by a pair, so $U\setminus\{0\}\subseteq\Delta$. Enlarge $U$ to a maximal nondegenerate subspace with this property. If $U\ne V$, there is $e+b\in\Delta$ with both components nonzero in $U\oplus U^\perp$, since otherwise the generators preserve $U$. The full symplectic group on $U$ acting trivially on $U^\perp$ lies in $G$ by the basis argument of Lemma~\ref{generation}, valid also over $\F_2$. Thus all nonzero $e\in U$ work with the same $b$.
+
+Choose a member of $\Delta$ pairing to one with $b$, possible by spanning, and write its $U^\perp$-component as $c$. If its $U$-component is zero, add $e+b$ to it and replace $c$ by $c+b$. In either case $(b,c)=1$ and $e+c$ lies in $\Delta$ for every nonzero $e\in U$. Adding $e+b$ and $e'+c$ with distinct orthogonal nonzero $e,e'$ produces a vector with nonzero $U$-component and $U^\perp$-component $b+c$. Again all nonzero $U$-components occur. Taking equal $U$-components in the sums for any two of $b,c,b+c$ produces the remaining pure vector. This puts every nonzero vector of $U\oplus\langle b,c\rangle$ in $\Delta$, contrary to maximality. Thus $U=V$, proving the lemma.
+\end{proof}
+
+\begin{corollary}\label{modtwo}
+For even $n$ the reduction of geometric monodromy modulo two is $\Sp_{2g}(\F_2)$.
+\end{corollary}
+\begin{proof}
+Use Lemma~\ref{linecycles} and $n-1\le g$ in Lemma~\ref{binary}, with Lemma~\ref{vanishing} and Corollary~\ref{irr}.
+\end{proof}
+
+\section*{Acknowledgements}
+OpenAI Codex was used as a research, drafting and verification tool. The proof of Theorem~\ref{main} is a mathematical argument and has no numerical search or computer algebra dependency.
+
+\begin{thebibliography}{99}
+
+\bibitem{BS}
+I. Banerjee and N. Salter.
+\href{https://arxiv.org/abs/2408.06479}{Monodromy and vanishing cycles for complete intersection curves}.
+See \href{https://nsalter.science.nd.edu/research/CImonodromy.pdf\#page=2}{the authors' text}, Theorem~B and Remark~1.2, p.~2, and Lemma~9.2, pp.~36--37.
+
+\bibitem{Bea}
+A. Beauville.
+\href{https://math.univ-cotedazur.fr/u/beauvill/pubs/mono.pdf\#page=4}{Le groupe de monodromie des familles universelles d'hypersurfaces et d'intersections compl\`etes}.
+In \emph{Complex Analysis and Algebraic Geometry}, Lecture Notes in Math. 1194, Springer, 1986, 8--18. See Th\'eor\`eme~4.
+
+\bibitem{BC}
+N. Bruin and B. Creutz.
+\href{https://doi.org/10.1007/s40993-026-00804-4}{Explicit Brauer--Manin obstructions on plane quartics}.
+\emph{Res. Number Theory} 13 (2027), article 3, published online 2 December 2026.
+See \href{https://arxiv.org/pdf/2601.16975\#page=18}{arXiv:2601.16975}, Corollary~6.2, p.~18.
+
+\bibitem{CTS}
+J.-L. Colliot-Th\'el\`ene and A.~N. Skorobogatov.
+\href{https://doi.org/10.1007/978-3-030-74248-5}{The Brauer--Grothendieck group}.
+Ergebnisse der Mathematik und ihrer Grenzgebiete, 3rd series, vol.~71, Springer, 2021.
+See \href{https://wwwf.imperial.ac.uk/~anskor/brauer.pdf\#page=94}{the authors' text}, \S3.7, pp.~93--94.
+
+\bibitem{Com}
+J. Commelin.
+\href{https://content.algebraicgeometry.nl/2019-6/2019-6-028.pdf\#page=2}{The Mumford--Tate conjecture for products of abelian varieties}.
+\emph{Algebraic Geometry} 6 (2019), 650--677. See p.~651.
+
+\bibitem{CV}
+B. Creutz and B. Viray.
+\href{https://arxiv.org/pdf/1403.2924\#page=20}{Two torsion in the Brauer group of a hyperelliptic curve}.
+\emph{Manuscripta Math.} 147 (2015), 139--167. See arXiv:1403.2924v1 (2014), Theorem~6.1, p.~20, for the general compatibility of pairings.
+
+\bibitem{FS}
+E.~V. Flynn and A. Shnidman, with an appendix by T. Fisher.
+\href{https://doi.org/10.1017/S1474748024000392}{Arbitrarily large $p$-torsion in Tate--Shafarevich groups}.
+\emph{J. Inst. Math. Jussieu} 24 (2025), 481--502.
+See \href{https://people.maths.ox.ac.uk/flynn/arts/art42.pdf\#page=3}{the paragraph following Theorem~1.5}, p.~483 of the published version.
+
+\bibitem{Hir}
+Y. Hirakawa.
+\href{https://www.jstage.jst.go.jp/article/jmath/76/2/76_451/_article/-char/en}{Primes of the form $X^3+NY^3$ and a family of non-singular plane curves which violate the local-global principle}.
+\emph{J. Math. Soc. Japan} 76 (2024). See also \href{https://arxiv.org/pdf/2007.11425\#page=1}{arXiv:2007.11425}, pp.~1--6.
+
+\bibitem{HS}
+Y. Hirakawa and Y. Shimizu.
+\href{https://arxiv.org/abs/1912.04600}{Counterexamples to the local-global principle for non-singular plane curves and a cubic analogue of the Ankeny--Artin--Chowla--Mordell conjecture}.
+\emph{Proc. Amer. Math. Soc.} 150 (2022), 1821--1835.
+
+\bibitem{LSTX}
+A. Landesman, A.~A. Swaminathan, J. Tao and Y. Xu.
+\href{https://doi.org/10.2140/ant.2019.13.995}{Surjectivity of Galois representations in rational families of abelian varieties}.
+\emph{Algebra Number Theory} 13 (2019), 995--1038.
+See \href{https://www.math.columbia.edu/~yujiexu/surj-rat\#page=5}{Theorem~1.1 and Remark~1.2}, p.~997, \S4D, p.~1014, and Remark~5.6, p.~1033.
+
+\bibitem{Lich}
+S. Lichtenbaum.
+\href{https://doi.org/10.1007/BF01389795}{Duality theorems for curves over $p$-adic fields}.
+\emph{Invent. Math.} 7 (1969), 120--136. See pp.~120--121 for the dualities used here.
+
+\bibitem{PS}
+B. Poonen and M. Stoll.
+\href{https://arxiv.org/pdf/math/9911267\#page=13}{The Cassels--Tate pairing on polarized abelian varieties}.
+\emph{Ann. of Math.} 150 (1999), 1109--1149. See Corollary~4, Theorem~5 and Corollary~6, pp.~1120--1121.
+
+\bibitem{Sch}
+C. Schnell.
+\href{https://www.math.stonybrook.edu/~cschnell/pdf/papers/tube.pdf\#page=11}{Primitive cohomology and the tube mapping}.
+\emph{Math. Z.} 268 (2011), 1069--1089, \href{https://doi.org/10.1007/s00209-010-0710-9}{doi:10.1007/s00209-010-0710-9}.
+See \S\S3.3--3.4, pp.~11--12 of the linked text, including the references there to the integral theory.
+
+\bibitem{Serre}
+J.-P. Serre.
+\emph{Topics in Galois Theory}, second edition. Research Notes in Mathematics, vol.~1, A K Peters, 2008.
+Chapter~3, Hilbert irreducibility and specializations.
+
+\end{thebibliography}
+
+\end{document}
